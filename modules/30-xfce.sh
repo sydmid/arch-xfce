@@ -41,6 +41,9 @@ echo "  [xfce] Touchpad settings"
 xfset pointers /DisableTouchpadWhileTyping bool true
 xfset pointers /DisableTouchpadDuration double 2.0
 
+echo "  [xfce] Window manager easy_click -> Super"
+xfset xfwm4 /general/easy_click string "Super"
+
 # ---------------------------------------------------------
 # 2. Keyboard layouts (us, ir toggled by Ctrl+Space)
 # ---------------------------------------------------------
