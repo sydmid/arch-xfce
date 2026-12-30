@@ -107,14 +107,20 @@ if [[ -n "$systray_id" ]]; then
     xfset xfce4-panel "/plugins/plugin-${systray_id}/single-row" bool true
     xfset xfce4-panel "/plugins/plugin-${systray_id}/square-icons" bool true
     xfset xfce4-panel "/plugins/plugin-${systray_id}/symbolic-icons" bool true
+    xfset xfce4-panel "/plugins/plugin-${systray_id}/hide-new-items" bool true
     run xfconf-query -c xfce4-panel -p "/plugins/plugin-${systray_id}/hidden-items" -n -a \
+        -t string -s 'Shecan' \
         -t string -s 'blueman' \
         -t string -s 'v2rayN' \
         -t string -s 'flameshot' \
         -t string -s 'Antigravity_status_icon_1'
     run xfconf-query -c xfce4-panel -p "/plugins/plugin-${systray_id}/hidden-legacy-items" -n -a \
+        -t string -s 'networkmanager applet' \
         -t string -s 'xfce4-power-manager' \
-        -t string -s 'pamac-tray'
+        -t string -s 'pamac-tray' \
+        -t string -s 'drop-down terminal' \
+        -t string -s 'xfce terminal' \
+        -t string -s 'no network connection'
 fi
 
 # Whisker Menu (icon-only, Favorites by default, search & power buttons at bottom)
