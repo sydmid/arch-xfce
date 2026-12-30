@@ -1,0 +1,88 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    drun-display-format: "{name}";
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+    font: "Inter 12";
+}
+
+* {
+    bg:          rgba(22, 24, 30, 0.94);
+    bg-alt:      rgba(255, 255, 255, 0.06);
+    bg-selected: rgba(122, 162, 247, 0.22);
+    border-col:  rgba(255, 255, 255, 0.12);
+    fg:          #e6e9ef;
+    fg-muted:    #9aa3b5;
+    accent:      #7aa2f7;
+
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    width:            560px;
+    background-color: @bg;
+    border:           1px;
+    border-color:     @border-col;
+    border-radius:    14px;
+    padding:          14px;
+    location:         center;
+    anchor:           center;
+}
+
+mainbox {
+    spacing:  10px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border:           1px;
+    border-color:     @border-col;
+    border-radius:    9px;
+    padding:          8px 12px;
+    spacing:          10px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+    font:       "Inter SemiBold 12";
+}
+
+entry {
+    placeholder:       "Search apps...";
+    placeholder-color: @fg-muted;
+}
+
+listview {
+    lines:        7;
+    columns:      1;
+    fixed-height: false;
+    scrollbar:    false;
+    spacing:      4px;
+}
+
+element {
+    padding:       8px 10px;
+    border-radius: 8px;
+    spacing:       12px;
+}
+
+element selected {
+    background-color: @bg-selected;
+    text-color:       #ffffff;
+}
+
+element-icon {
+    size: 26px;
+}
+
+element-text {
+    vertical-align: 0.5;
+}

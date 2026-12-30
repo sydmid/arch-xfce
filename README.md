@@ -27,6 +27,7 @@ Works both on this machine (`omid`, MacBook Pro 2012) and on **any other Arch/XF
 | Shortcut | Action |
 | :--- | :--- |
 | `Super` (tap alone) | Open Start Menu (Whisker Menu → Favorites) |
+| `Cmd + Space` | Open Spotlight-style app launcher (`rofi`) |
 | `Ctrl + Space` | Switch keyboard layout (`us` ↔ `ir`) |
 | `F12` | Toggle Quake-style dropdown terminal |
 | `Super + Shift + 4 / 3 / 5` | Cropped / Fullscreen / Dialog screenshot |
