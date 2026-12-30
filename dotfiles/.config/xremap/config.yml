@@ -43,6 +43,13 @@ keymap:
       Alt-a: Ctrl-a
       Alt-x: Ctrl-x
       Alt-f: Ctrl-f
+  - name: macOS Cmd+S save (general GUI apps, except VS Code where Alt+S toggles sidebar)
+    exact_match: true
+    application:
+      not:
+        - /(?i)xfce4-terminal/
+        - /(?i)code/
+    remap:
       Alt-s: Ctrl-s
   - name: macOS Cmd shortcuts (terminal copy/paste/find)
     exact_match: true

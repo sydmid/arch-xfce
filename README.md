@@ -33,7 +33,7 @@ Works both on this machine (`omid`, MacBook Pro 2012) and on **any other Arch/XF
 | `Super + Enter` | Open new Terminal window |
 | ``Super + ` `` / `Super + f` / `Alt + q` | Next window of same app / Toggle maximize / Close active window |
 | `Ctrl + Shift + x` | Paste pre-written text while preserving clipboard |
-| `Cmd + c / v / a / x / f / s` | Copy / Paste / Select All / Cut / Find / Save (`Alt` with `hid_apple swap_opt_cmd=1`; Terminal uses `Ctrl+Shift+c/v/f` so `Ctrl+c` stays SIGINT) |
+| `Cmd + c / v / a / x / f / s` | Copy / Paste / Select All / Cut / Find / Save (`Alt` with `hid_apple swap_opt_cmd=1`; Terminal uses `Ctrl+Shift+c/v/f` so `Ctrl+c` stays SIGINT; VS Code passes `Cmd+s` through as `Alt+s` to toggle the sidebar) |
 | `CapsLock` (tap) / `CapsLock + h/j/k/l` | `Esc` / Vim arrow keys (`CapsLock + a` toggles CapsLock) |
 
 ---
