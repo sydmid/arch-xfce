@@ -16,6 +16,8 @@ Works both on this machine (`omid`, MacBook Pro 2012) and on **any other Arch/XF
 | **Touchpad** | Disabled while typing (`2.0s`) to prevent accidental palm focus loss |
 | **Persian Font & Keyboard** | `Vazirmatn` font + `fontconfig` rules (including mixed-script taskbar titles); `us` ↔ `ir` keyboard layout toggle with `Ctrl+Space` |
 | **Boot-Only Temp Folder** | `~/Desktop/tmp` wiped **only on boot** (not on logout/login) via `/etc/tmpfiles.d/desktemp.conf` (`D!`) |
+| **Battery Health Protection** (`TLP` + `TLPUI`) | Stops charging at **80%** when plugged in (`/etc/tlp.d/01-battery-health.conf`), adjustable anytime in the **TLPUI** GTK GUI (or temporary 100% via `sudo tlp fullcharge BAT0`); auto-installs `applesmc-next-dkms` on Intel MacBooks |
+| **Modular App Catalog** (`install-apps.sh` + `apps/`) | One-command install of `--core`, `--desktop`, `--dev`, `--optional`, or `--all` official + AUR apps when deploying onto any new machine |
 
 ---
 
@@ -38,10 +40,11 @@ Works both on this machine (`omid`, MacBook Pro 2012) and on **any other Arch/XF
 
 ## Deploy on a New Machine (5 Minutes)
 
-1. **Install packages** (requires Arch-based distro with **XFCE on X11**):
+1. **Install packages & apps** (requires Arch-based distro with **XFCE on X11**):
    ```bash
-   sudo pacman -S --needed $(grep -vE '^\s*(#|$)' packages.txt | grep -v '^AUR:')
-   yay -S --needed xremap-x11-bin
+   ./install-apps.sh --list         # View all app groups (core, desktop, dev, optional)
+   ./install-apps.sh --core         # Required XFCE setup + TLP/TLPUI (+ applesmc-next-dkms on Intel MacBooks)
+   ./install-apps.sh --all          # Core + everyday desktop apps + dev tools (VS Code, Antigravity, Docker, etc.)
    ```
 2. **Preview safely (zero changes):**
    ```bash
@@ -50,6 +53,7 @@ Works both on this machine (`omid`, MacBook Pro 2012) and on **any other Arch/XF
 3. **Apply everything** *(backs up any existing dotfiles to `~/.arch-xfce-backups/<timestamp>/`)*:
    ```bash
    ./install.sh                 # Full install (uses sudo only for 40-system.sh)
+   ./install.sh --apps all      # Install apps + apply full setup in one command
    ./install.sh --skip-system   # User-only install (no sudo)
    ./install.sh --only xfce     # Run a single module
    ./install.sh --copy          # Copy dotfiles instead of symlinking
@@ -79,13 +83,15 @@ Drop an executable script into `modules/` with a two-digit prefix (e.g., `module
 ## Repository Layout
 ```text
 arch-xfce/
-├── install.sh                               # Main installer (--dry-run, --only, --skip-system, --copy)
-├── packages.txt                             # Official + AUR package dependencies
+├── install.sh                               # Main installer (--dry-run, --only, --skip-system, --copy, --apps)
+├── install-apps.sh                          # Modular official + AUR app installer (--core, --desktop, --dev, --optional, --all)
+├── packages.txt                             # Core required XFCE + battery (TLP/TLPUI) dependencies
+├── apps/                                    # Categorized app lists (desktop.txt, dev.txt, optional.txt)
 ├── README.md                                # Quickstart & cheat sheet
 ├── docs/
 │   └── DEPLOYMENT.md                        # Fresh-machine runbook, verification, troubleshooting & rollback
 ├── dotfiles/                                # Mirrors $HOME (auto-linked/rendered by 10-dotfiles.sh)
 ├── modules/                                 # Ordered, idempotent setup modules (10..40)
-├── system/                                  # /etc files & templates (uinput, udev, desktemp.conf.tmpl)
+├── system/                                  # /etc files & templates (uinput, udev, desktemp.conf.tmpl, tlp.d/01-battery-health.conf)
 └── .agents/skills/arch-xfce-setup/SKILL.md  # AI coding agent skill for deploying & extending this repo
 ```

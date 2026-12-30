@@ -8,15 +8,17 @@ description: Deploy, audit, verify, troubleshoot, or extend this Arch/RebornOS X
 Use this skill whenever asked to deploy `/home/omid/Desktop/arch-xfce/` (or a clone of this repo) onto a machine, verify an existing installation, troubleshoot shortcuts/fonts/panel issues, or extend the repo with new dotfiles or setup modules.
 
 ## 1. Repository Architecture
-- `install.sh` — Orchestrator supporting `--dry-run`, `--copy`, `--skip-system`, `--only <name>`.
+- `install.sh` — Orchestrator supporting `--dry-run`, `--copy`, `--skip-system`, `--only <name>`, `--apps <group>`.
+- `install-apps.sh` — Modular official + AUR package installer (`--core`, `--desktop`, `--dev`, `--optional`, `--all`, `--list`, `--dry-run`); auto-detects Intel MacBooks to add `applesmc-next-dkms`.
+- `apps/` — Categorized app lists (`desktop.txt`, `dev.txt`, `optional.txt`) for easy multi-machine software deployment.
 - `dotfiles/` — Mirrors `$HOME`. `modules/10-dotfiles.sh` discovers every file automatically, backs up collisions to `~/.arch-xfce-backups/<timestamp>/`, and symlinks (or renders `$HOME` paths automatically if `$HOME != /home/omid` for `xremap/config.yml` and `autostart/xremap.desktop`).
 - `modules/` — Numbered, idempotent shell scripts:
   - `10-dotfiles.sh` — Links/renders `dotfiles/` into `$HOME`, sets `+x` and runs `bash -n` on `ahk-helper`.
   - `20-fonts.sh` — Downloads/installs `Vazirmatn` (`v33.003`) to `~/.local/share/fonts/vazirmatn/` and runs `fc-cache`.
   - `30-xfce.sh` — Configures XFCE (`pointers`, `keyboard-layout`, `xfce4-keyboard-shortcuts`, `xfce4-panel`) using dynamic plugin ID lookup (`tasklist`, `systray`, `whiskermenu`, `xkb`) and reloads `xfce4-panel -r`.
-  - `40-system.sh` — Root-only setup (`uinput` kernel module, `99-input.rules`, `input` group, `/etc/tmpfiles.d/desktemp.conf` with `D!`).
-- `system/` — `/etc` source files and `desktemp.conf.tmpl`.
-- `packages.txt` — Official `pacman` + AUR package list.
+  - `40-system.sh` — Root-only setup (`uinput` kernel module, `99-input.rules`, `input` group, `/etc/tmpfiles.d/desktemp.conf` with `D!`, `/etc/tlp.d/01-battery-health.conf` + `tlp.service`).
+- `system/` — `/etc` source files and templates (`desktemp.conf.tmpl`, `tlp.d/01-battery-health.conf`).
+- `packages.txt` — Core required official `pacman` + AUR package list (including `tlp` and `tlpui`).
 - `docs/DEPLOYMENT.md` — Full human-readable deployment, hardware adaptation, troubleshooting, and rollback guide.
 
 ## 2. Pre-Flight Audit (Run Before Deploying on a New Machine)

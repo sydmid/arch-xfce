@@ -8,6 +8,7 @@ DRY_RUN=0
 COPY_MODE=0
 SKIP_SYSTEM=0
 ONLY_MODULE=""
+APPS_PROFILE=""
 
 usage() {
     cat <<'EOF'
@@ -18,6 +19,7 @@ Options:
   --copy           Copy dotfiles instead of symlinking them into $HOME
   --skip-system    Skip modules/40-system.sh (no sudo required)
   --only <name>    Run only modules whose filename contains <name> (e.g. dotfiles, fonts, xfce, system)
+  --apps <group>   Also run ./install-apps.sh before modules (core, desktop, dev, optional, or all)
   -h, --help       Show this help message
 EOF
 }
@@ -32,6 +34,11 @@ while [[ $# -gt 0 ]]; do
             ONLY_MODULE="$2"
             shift
             ;;
+        --apps)
+            [[ $# -ge 2 ]] || { echo "Error: --apps requires a value (core|desktop|dev|optional|all)" >&2; exit 1; }
+            APPS_PROFILE="$2"
+            shift
+            ;;
         -h|--help)     usage; exit 0 ;;
         *)             echo "Unknown option: $1" >&2; usage; exit 1 ;;
     esac
@@ -43,6 +50,14 @@ export DRY_RUN COPY_MODE SKIP_SYSTEM
 echo "=== arch-xfce installer ==="
 echo "Repo: $REPO_DIR"
 [[ "$DRY_RUN" -eq 1 ]] && echo "Mode: DRY RUN (no changes will be made)"
+
+if [[ -n "$APPS_PROFILE" ]]; then
+    echo ""
+    echo ">>> Running app installer (--$APPS_PROFILE)"
+    app_args=("--$APPS_PROFILE")
+    [[ "$DRY_RUN" -eq 1 ]] && app_args+=(--dry-run)
+    bash "$REPO_DIR/install-apps.sh" "${app_args[@]}"
+fi
 
 ran=0
 for mod in "$REPO_DIR"/modules/[0-9][0-9]-*.sh; do

@@ -21,15 +21,15 @@ git clone <your-repo-url> ~/Desktop/arch-xfce
 cd ~/Desktop/arch-xfce
 ```
 
-### Step 2: Install required packages
-Install official repo packages:
+### Step 2: Install required packages & apps
+Use `./install-apps.sh` to install official Arch packages and AUR apps cleanly:
 ```bash
-sudo pacman -S --needed $(grep -vE '^\s*(#|$)' packages.txt | grep -v '^AUR:')
+./install-apps.sh --list         # Inspect all groups
+./install-apps.sh --core         # Required XFCE setup + TLP/TLPUI (+ applesmc-next-dkms on Intel MacBooks)
+./install-apps.sh --all          # Core + desktop apps + dev tools
+./install-apps.sh --optional     # Extra optional apps (Obsidian, Chrome, Postman, DataGrip, Unity Hub)
 ```
-Install `xremap` for X11 from the AUR (with `yay` or `paru`):
-```bash
-yay -S --needed xremap-x11-bin
-```
+*(Or run `./install.sh --apps all` in Step 4 to do packages + dotfiles + system config in one command.)*
 
 ### Step 3: Dry-run first
 Always inspect what will change before touching `$HOME` or `/etc`:
@@ -76,6 +76,7 @@ Run these checks after logging back in:
 | XFCE shortcuts | `xfconf-query -c xfce4-keyboard-shortcuts -lv \| grep -E 'F12\|Scroll_Lock\|screenshooter'` | `F12`, `Scroll_Lock`, `<Super><Shift>dollar/numbersign/percent` set |
 | Boot-only temp wipe | `cat /etc/tmpfiles.d/desktemp.conf && stat -c '%a %U:%G' ~/Desktop/tmp` | `D! $HOME/Desktop/tmp 0700 <user> <group> -` and `700` |
 | Test `desktemp.conf` safely | `touch ~/Desktop/tmp/_test && sudo systemd-tmpfiles --create --boot /etc/tmpfiles.d/desktemp.conf && ls -A ~/Desktop/tmp` | `_test` deleted; directory empty and stays `0700` |
+| Battery charge limit (TLP) | `sudo tlp-stat -b` | `tlp.service` active; `charge_control_end_threshold = 80` |
 
 ---
 
@@ -92,6 +93,11 @@ If `F12` adjusts volume instead of toggling the dropdown terminal, either press 
 echo "options hid_apple fnmode=2" | sudo tee /etc/modprobe.d/hid_apple.conf
 ```
 *(Rebuild initramfs if `hid_apple` is loaded early, or reboot.)*
+
+### MacBook battery charge limit (80% cap)
+On Intel MacBooks (such as `MacBookPro9,2`), the mainline `applesmc` driver does not expose `charge_control_end_threshold`. `./install-apps.sh --core` automatically detects Intel MacBooks and installs **`applesmc-next-dkms`** from AUR (which exposes `/sys/class/power_supply/BAT0/charge_control_end_threshold` via SMC `BCLM` and registers the `45-apple` TLP plugin).
+- After installing `applesmc-next-dkms`, reboot (or run `sudo modprobe -r applesmc && sudo modprobe applesmc`).
+- Open **TLPUI** from the XFCE Applications menu to adjust thresholds graphically, or temporarily allow a 100% charge before a trip with `sudo tlp fullcharge BAT0`.
 
 ### Customizing installed apps in `ahk-helper`
 Edit `dotfiles/.local/bin/ahk-helper` to change commands or `WM_CLASS` regexes. To find any app's live `WM_CLASS`, open it and run:

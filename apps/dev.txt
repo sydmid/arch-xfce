@@ -1,0 +1,12 @@
+# Development tools & IDEs
+# Install with: ./install-apps.sh --dev
+
+git
+docker
+docker-compose
+docker-buildx
+dotnet-sdk
+
+# Editors & AI coding IDEs (AUR)
+AUR: visual-studio-code-bin
+AUR: antigravity

@@ -22,5 +22,11 @@ fontconfig
 curl
 unzip
 
-# AUR packages (install with yay / paru)
-# AUR: xremap-x11-bin
+# Battery health & power management (charge thresholds + GTK GUI)
+tlp
+tlpui
+
+# AUR packages (installed automatically by ./install-apps.sh --core)
+AUR: xremap-x11-bin
+# Note: On Intel MacBooks, ./install-apps.sh --core also auto-adds applesmc-next-dkms
+#       so TLP/TLPUI can enforce hardware battery charge limits (e.g. 80%) via SMC BCLM.

@@ -1,0 +1,20 @@
+# Everyday desktop & system utility apps for Arch / XFCE
+# Install with: ./install-apps.sh --desktop
+
+# Browser & document viewers
+firefox
+evince
+
+# System & disk utilities
+baobab
+gparted
+engrampa
+htop
+inxi
+
+# Connectivity & XFCE panel extras
+blueman
+xfce4-battery-plugin
+AUR: xfce4-datetime-plugin
+AUR: xfwm4-themes
+AUR: shecan-desktop

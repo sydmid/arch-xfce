@@ -1,0 +1,8 @@
+# Optional apps (supported by ahk-helper shortcuts)
+# Install with: ./install-apps.sh --optional
+
+obsidian
+AUR: google-chrome
+AUR: postman-bin
+AUR: datagrip
+AUR: unityhub
