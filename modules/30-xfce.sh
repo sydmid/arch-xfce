@@ -114,8 +114,8 @@ whisker_id="$(find_plugin_id whiskermenu || true)"
 if [[ -n "$whisker_id" ]]; then
     xfset xfce4-panel "/plugins/plugin-${whisker_id}/show-button-title" bool false
     xfset xfce4-panel "/plugins/plugin-${whisker_id}/default-category" int 0
-    xfset xfce4-panel "/plugins/plugin-${whisker_id}/position-search-alternate" bool false
-    xfset xfce4-panel "/plugins/plugin-${whisker_id}/position-commands-alternate" bool false
+    xfset xfce4-panel "/plugins/plugin-${whisker_id}/position-search-alternate" bool true
+    xfset xfce4-panel "/plugins/plugin-${whisker_id}/position-commands-alternate" bool true
 fi
 
 # Keyboard layout indicator (xkb)
