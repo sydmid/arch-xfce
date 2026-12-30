@@ -31,6 +31,28 @@ keymap:
       Ctrl-Shift-x: { launch: ["/home/omid/.local/bin/ahk-helper", "paste"] }
       Alt-Esc: []
       Alt-q: { launch: ["/home/omid/.local/bin/ahk-helper", "close"] }
+  # macOS-style Cmd (Alt on hid_apple swap_opt_cmd=1) clipboard & edit shortcuts
+  - name: macOS Cmd shortcuts (general GUI apps)
+    exact_match: true
+    application:
+      not:
+        - /(?i)xfce4-terminal/
+    remap:
+      Alt-c: Ctrl-c
+      Alt-v: Ctrl-v
+      Alt-a: Ctrl-a
+      Alt-x: Ctrl-x
+      Alt-f: Ctrl-f
+      Alt-s: Ctrl-s
+  - name: macOS Cmd shortcuts (terminal copy/paste/find)
+    exact_match: true
+    application:
+      only:
+        - /(?i)xfce4-terminal/
+    remap:
+      Alt-c: Ctrl-Shift-c
+      Alt-v: Ctrl-Shift-v
+      Alt-f: Ctrl-Shift-f
   # App launch / activate & window management
   - name: App launchers and window control
     exact_match: true
