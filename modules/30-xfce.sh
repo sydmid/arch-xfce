@@ -72,6 +72,11 @@ xfset xfce4-keyboard-shortcuts '/commands/custom/F12'                      strin
 # Tap-only Super start menu (emitted by xremap as ScrollLock)
 xfset xfce4-keyboard-shortcuts '/commands/custom/Scroll_Lock'              string 'xfce4-popup-whiskermenu'
 
+# Cmd+Space (Alt+Space with hid_apple swap_opt_cmd=1) -> Spotlight-style app launcher
+xfrm xfce4-keyboard-shortcuts '/xfwm4/custom/<Alt>space'
+xfset xfce4-keyboard-shortcuts '/commands/custom/<Alt>space'                string 'xfce4-appfinder --collapsed'
+xfset xfce4-keyboard-shortcuts '/commands/custom/<Alt>space/startup-notify' bool true
+
 # Remove conflicting XFCE shortcuts handled by xremap / XKB
 xfrm xfce4-keyboard-shortcuts '/commands/custom/Super_L'
 xfrm xfce4-keyboard-shortcuts '/commands/custom/<Super>e'
