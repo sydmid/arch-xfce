@@ -15,6 +15,7 @@ Works both on this machine (`omid`, MacBook Pro 2012) and on **any other Arch/XF
 | **Dropdown Terminal & Screenshots** | `F12` Quake-style dropdown terminal (`xfce4-terminal --drop-down`, autostarted minimized); `Cmd/Win+Shift+4` cropped screenshot, `3` fullscreen, `5` menu |
 | **Touchpad** | Disabled while typing (`2.0s`) to prevent accidental palm focus loss |
 | **Persian Font & Keyboard** | `Vazirmatn` font + `fontconfig` rules (including mixed-script taskbar titles); `us` ↔ `ir` keyboard layout toggle with `Ctrl+Space` |
+| **VS Code Fonts** | `SeriousShanns Nerd Font Mono` (editor) & `MonacoLigaturized Nerd Font Mono` (terminal) auto-downloaded by `20-fonts.sh` |
 | **Boot-Only Temp Folder** | `~/Desktop/tmp` wiped **only on boot** (not on logout/login) via `/etc/tmpfiles.d/desktemp.conf` (`D!`) |
 | **Battery Health Protection** (`TLP` + `TLPUI`) | Stops charging at **80%** when plugged in (`/etc/tlp.d/01-battery-health.conf`), adjustable anytime in the **TLPUI** GTK GUI (or temporary 100% via `sudo tlp fullcharge BAT0`); auto-installs `applesmc-next-dkms` on Intel MacBooks |
 | **Modular App Catalog** (`install-apps.sh` + `apps/`) | One-command install of `--core`, `--desktop`, `--dev`, `--optional`, or `--all` official + AUR apps when deploying onto any new machine |
