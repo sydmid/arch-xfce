@@ -109,11 +109,13 @@ if [[ -n "$systray_id" ]]; then
         -t string -s 'pamac-tray'
 fi
 
-# Whisker Menu (icon-only, Favorites by default)
+# Whisker Menu (icon-only, Favorites by default, search & power buttons at bottom)
 whisker_id="$(find_plugin_id whiskermenu || true)"
 if [[ -n "$whisker_id" ]]; then
     xfset xfce4-panel "/plugins/plugin-${whisker_id}/show-button-title" bool false
     xfset xfce4-panel "/plugins/plugin-${whisker_id}/default-category" int 0
+    xfset xfce4-panel "/plugins/plugin-${whisker_id}/position-search-alternate" bool false
+    xfset xfce4-panel "/plugins/plugin-${whisker_id}/position-commands-alternate" bool false
 fi
 
 # Keyboard layout indicator (xkb)
