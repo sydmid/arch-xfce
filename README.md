@@ -1,70 +1,90 @@
 # arch-xfce
 
-Personal Arch / RebornOS XFCE configuration — **simple**, **extendable**, and **comprehensive**.
+Personal Arch / RebornOS **XFCE (X11)** desktop setup — **simple**, **extendable**, and **comprehensive**.
 
-## What's Included
-- **Keybindings & App Switcher (`xremap` + `ahk-helper`)**:
-  - CapsLock tap=`Esc`, hold=`CapsLock` + Vim arrows (`h/j/k/l`), `CapsLock+a` toggles CapsLock.
-  - `Super` tap-alone opens Whisker Menu (`ScrollLock`); `Super+<key>` launches/switches apps (`w` Firefox, `c` VS Code, `z` Antigravity, `t`/`Enter` Terminal, `n` Mousepad, `e` Thunar, `` ` `` next window of same app, `f` maximize toggle, `Alt+q` close window, `Ctrl+Shift+x` paste pre-written text).
-  - App-specific `Alt` navigation & scroll (`Alt+h/j/k/;`) for Firefox, Chrome, Thunar, Obsidian, DataGrip, PDF viewers, Postman, Abricotine, and VS Code.
-- **XFCE Panel & Sleek Dark-Glass UI (`gtk.css`)**:
-  - `36px` translucent dark-glass panel, `18px` single-row collapsible tray (`<` overflow arrow), icon-only Whisker Menu defaulting to **Favorites**, grouped window buttons clickable from the bottom screen edge, and `us`/`ir` layout indicator.
-- **MacBook-Friendly Shortcuts & Dropdown Terminal**:
-  - `Cmd+Shift+4` cropped screenshot, `Cmd+Shift+3` fullscreen, `Cmd+Shift+5` screenshot dialog.
-  - `F12` Quake-style dropdown terminal (`xfce4-terminal --drop-down`), pre-started on login.
-  - Touchpad disabled while typing (`2.0s`).
-- **Persian Font & Keyboard Layout**:
-  - `Vazirmatn` font + `fontconfig` rules for clean Persian rendering everywhere (including mixed-script taskbar titles).
-  - `us,ir` keyboard layouts toggled with `Ctrl+Space`.
-- **Boot-Only Temp Folder (`~/Desktop/tmp`)**:
-  - `/etc/tmpfiles.d/desktemp.conf` (`D!`) wipes `~/Desktop/tmp` on every boot (never on logout/login).
+Works both on this machine (`omid`, MacBook Pro 2012) and on **any other Arch/XFCE X11 machine** (automatically adapting `$HOME` paths, user/group ownership, and panel plugin IDs).
 
-## Quick Start
+---
 
-1. Install packages (optional, on a fresh machine):
+## Features Included
+
+| Area | What's Configured |
+| :--- | :--- |
+| **App Switcher & Remaps** (`xremap` + `ahk-helper`) | `CapsLock` tap=`Esc` / hold+`h/j/k/l`=arrows / `CapsLock+a`=CapsLock; `Super` tap-alone opens Start Menu (`ScrollLock`); `Super+<key>` launches/switches apps; per-app `Alt` navigation & scroll (`Alt+h/j/k/;`) |
+| **Panel & Dark-Glass UI** (`gtk.css` + `xfce4-panel`) | `36px` translucent dark-glass panel, grouped window buttons clickable from the bottom screen edge, `18px` collapsible single-row tray (`<` arrow), icon-only Start button defaulting to **Favorites**, `us`/`ir` indicator |
+| **Dropdown Terminal & Screenshots** | `F12` Quake-style dropdown terminal (`xfce4-terminal --drop-down`, autostarted minimized); `Cmd/Win+Shift+4` cropped screenshot, `3` fullscreen, `5` menu |
+| **Touchpad** | Disabled while typing (`2.0s`) to prevent accidental palm focus loss |
+| **Persian Font & Keyboard** | `Vazirmatn` font + `fontconfig` rules (including mixed-script taskbar titles); `us` ↔ `ir` keyboard layout toggle with `Ctrl+Space` |
+| **Boot-Only Temp Folder** | `~/Desktop/tmp` wiped **only on boot** (not on logout/login) via `/etc/tmpfiles.d/desktemp.conf` (`D!`) |
+
+---
+
+## Keybinding Cheat Sheet
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Super` (tap alone) | Open Start Menu (Whisker Menu → Favorites) |
+| `Ctrl + Space` | Switch keyboard layout (`us` ↔ `ir`) |
+| `F12` | Toggle Quake-style dropdown terminal |
+| `Super + Shift + 4 / 3 / 5` | Cropped / Fullscreen / Dialog screenshot |
+| `Super + w / c / z / t / n / e` | Activate or launch Firefox / VS Code / Antigravity / Terminal / Mousepad / Thunar |
+| `Super + Enter` | Open new Terminal window |
+| ``Super + ` `` / `Super + f` / `Alt + q` | Next window of same app / Toggle maximize / Close active window |
+| `Ctrl + Shift + x` | Paste pre-written text while preserving clipboard |
+| `CapsLock` (tap) / `CapsLock + h/j/k/l` | `Esc` / Vim arrow keys (`CapsLock + a` toggles CapsLock) |
+
+---
+
+## Deploy on a New Machine (5 Minutes)
+
+1. **Install packages** (requires Arch-based distro with **XFCE on X11**):
    ```bash
    sudo pacman -S --needed $(grep -vE '^\s*(#|$)' packages.txt | grep -v '^AUR:')
-   # Plus AUR: yay -S xremap-x11-bin
+   yay -S --needed xremap-x11-bin
    ```
-2. Preview everything safely:
+2. **Preview safely (zero changes):**
    ```bash
    ./install.sh --dry-run
    ```
-3. Apply everything (or run user-only without `sudo`):
+3. **Apply everything** *(backs up any existing dotfiles to `~/.arch-xfce-backups/<timestamp>/`)*:
    ```bash
-   ./install.sh                 # Full install (prompts for sudo on 40-system.sh)
-   ./install.sh --skip-system   # User-level dotfiles, fonts, and XFCE settings only
+   ./install.sh                 # Full install (uses sudo only for 40-system.sh)
+   ./install.sh --skip-system   # User-only install (no sudo)
    ./install.sh --only xfce     # Run a single module
    ./install.sh --copy          # Copy dotfiles instead of symlinking
    ```
+4. **Log out and log back in** (required once on a new machine after adding your user to the `input` group for `xremap`).
 
-Existing dotfiles are automatically backed up to `~/.arch-xfce-backups/<timestamp>/` before replacing.
+For full verification commands, non-MacBook / MacBook hardware notes, troubleshooting, and rollback steps, see **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
 
-## How to Extend
+---
 
-### Add any new dotfile (zero script changes)
-Drop any file into `dotfiles/` at the same path relative to `$HOME`:
+## Extending the Repo
+
+### Add any new dotfile (zero script edits)
+Drop any file into `dotfiles/` using its path relative to `$HOME`:
 ```bash
 cp ~/.bashrc dotfiles/.bashrc
 cp ~/.gitconfig dotfiles/.gitconfig
 ./install.sh --only dotfiles
 ```
-`modules/10-dotfiles.sh` automatically discovers and links every file under `dotfiles/`.
+`modules/10-dotfiles.sh` discovers and installs every file under `dotfiles/` automatically.
 
 ### Add a new setup module
-Drop a numbered script into `modules/` (e.g., `modules/50-git.sh` or `modules/60-vscode.sh`). Respect `DRY_RUN=1`, and `./install.sh` will automatically pick it up in order.
+Drop an executable script into `modules/` with a two-digit prefix (e.g., `modules/50-git.sh` or `modules/60-vscode.sh`), honoring `DRY_RUN=1`. `./install.sh` picks it up in numeric order automatically.
 
-## Layout
+---
+
+## Repository Layout
 ```text
 arch-xfce/
-├── install.sh                               # Main entry point
-├── packages.txt                             # Arch / AUR package list
-├── dotfiles/                                # Mirrors $HOME (auto-linked)
-├── modules/                                 # Ordered, idempotent setup modules
-│   ├── 10-dotfiles.sh
-│   ├── 20-fonts.sh
-│   ├── 30-xfce.sh
-│   └── 40-system.sh
-├── system/                                  # /etc templates (uinput, udev, tmpfiles.d)
-└── .agents/skills/arch-xfce-setup/SKILL.md  # AI coding agent skill for this repo
+├── install.sh                               # Main installer (--dry-run, --only, --skip-system, --copy)
+├── packages.txt                             # Official + AUR package dependencies
+├── README.md                                # Quickstart & cheat sheet
+├── docs/
+│   └── DEPLOYMENT.md                        # Fresh-machine runbook, verification, troubleshooting & rollback
+├── dotfiles/                                # Mirrors $HOME (auto-linked/rendered by 10-dotfiles.sh)
+├── modules/                                 # Ordered, idempotent setup modules (10..40)
+├── system/                                  # /etc files & templates (uinput, udev, desktemp.conf.tmpl)
+└── .agents/skills/arch-xfce-setup/SKILL.md  # AI coding agent skill for deploying & extending this repo
 ```

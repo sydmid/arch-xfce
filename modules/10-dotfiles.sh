@@ -24,9 +24,33 @@ backup_target() {
     BACKUP_CREATED=1
 }
 
+needs_home_rewrite() {
+    local rel="$1"
+    [[ "$HOME" != "/home/omid" ]] && [[ "$rel" == ".config/xremap/config.yml" || "$rel" == ".config/autostart/xremap.desktop" ]]
+}
+
 while IFS= read -r -d '' src; do
     rel="${src#"$DOTFILES_DIR/"}"
     dst="$HOME/$rel"
+
+    if needs_home_rewrite "$rel"; then
+        rendered="$(sed "s|/home/omid|$HOME|g" "$src")"
+        if [[ -f "$dst" && ! -L "$dst" ]] && printf '%s\n' "$rendered" | cmp -s - "$dst"; then
+            echo "  [ok] $rel (already rendered for $HOME)"
+            continue
+        fi
+        if [[ -e "$dst" || -L "$dst" ]]; then
+            backup_target "$dst" "$rel"
+        fi
+        if [[ "$DRY_RUN" -eq 1 ]]; then
+            echo "  [dry-run] render $rel (/home/omid -> $HOME) -> $dst"
+            continue
+        fi
+        mkdir -p "$(dirname "$dst")"
+        printf '%s\n' "$rendered" > "$dst"
+        echo "  [rendered] $rel (adapted paths for $HOME)"
+        continue
+    fi
 
     # Skip if already symlinked to the exact repo file
     if [[ "$COPY_MODE" -eq 0 && -L "$dst" && "$(readlink -f "$dst")" == "$(readlink -f "$src")" ]]; then
@@ -63,14 +87,10 @@ while IFS= read -r -d '' src; do
     fi
 done < <(find "$DOTFILES_DIR" -type f -print0 | sort -z)
 
-# Ensure helper scripts remain executable
+# Ensure helper scripts remain executable and valid
 if [[ -f "$HOME/.local/bin/ahk-helper" && "$DRY_RUN" -eq 0 ]]; then
     chmod +x "$HOME/.local/bin/ahk-helper"
     bash -n "$HOME/.local/bin/ahk-helper"
-fi
-
-if [[ "$HOME" != "/home/omid" ]]; then
-    echo "  [note] HOME is '$HOME' (not /home/omid). Update absolute paths in ~/.config/xremap/config.yml and ~/.config/autostart/xremap.desktop."
 fi
 
 if [[ "$BACKUP_CREATED" -eq 1 ]]; then
