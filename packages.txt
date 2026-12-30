@@ -1,0 +1,26 @@
+# Core packages required for this Arch / RebornOS XFCE setup
+# Install official repo packages with:
+#   sudo pacman -S --needed $(grep -vE '^\s*(#|$)' packages.txt | grep -v '^AUR:')
+
+# Window / hotkey automation
+wmctrl
+xdotool
+xclip
+libnotify
+
+# XFCE desktop utilities
+xfce4-panel
+xfce4-terminal
+xfce4-screenshooter
+xfce4-whiskermenu-plugin
+xfce4-xkb-plugin
+mousepad
+thunar
+
+# Fonts & helpers
+fontconfig
+curl
+unzip
+
+# AUR packages (install with yay / paru)
+# AUR: xremap-x11-bin

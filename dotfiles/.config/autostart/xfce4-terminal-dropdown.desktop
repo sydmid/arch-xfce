@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Dropdown Terminal
+Comment=Quake-style dropdown terminal
+Exec=xfce4-terminal --drop-down --minimize
+Icon=utilities-terminal
+X-GNOME-Autostart-enabled=true
+NoDisplay=false

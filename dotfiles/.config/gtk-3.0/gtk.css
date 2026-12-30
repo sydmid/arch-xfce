@@ -1,0 +1,80 @@
+/* Sleek dark-glass styling for xfce4-panel */
+.xfce4-panel.background {
+    background-color: rgba(22, 24, 30, 0.90);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e6e9ef;
+    font-size: 11.5px;
+}
+
+/* Keep Start button flush at the bottom-left screen edge */
+#whiskermenu-button {
+    padding: 0 10px 0 8px;
+    margin: 0;
+    border-radius: 0;
+    border: none;
+    transition: background-color 150ms ease;
+}
+
+#whiskermenu-button:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+#whiskermenu-button:checked {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Window Buttons (tasklist): full-height to bottom screen edge for Fitts's Law */
+.xfce4-panel .tasklist button {
+    margin: 0 2px;
+    padding: 0 9px;
+    border-radius: 6px 6px 0 0;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #cfd5e2;
+    font-size: 11.5px;
+    font-weight: 500;
+    transition: background-color 150ms ease;
+}
+
+.xfce4-panel .tasklist button:hover {
+    background-color: rgba(255, 255, 255, 0.11);
+    color: #ffffff;
+}
+
+.xfce4-panel .tasklist button:checked {
+    background-color: rgba(130, 170, 255, 0.18);
+    box-shadow: inset 0 -2px 0 #7aa2f7;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Right-side tray, xkb layout indicator, and clock: proportional & uncluttered */
+.xfce4-panel .xfce4-panel-plugin button {
+    margin: 0 1px;
+    padding: 0 5px;
+    border-radius: 5px;
+    font-size: 11.5px;
+}
+
+.xfce4-panel #xkb-2,
+.xfce4-panel #xkb-2 button,
+.xfce4-panel #xkb-2 label {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 4px;
+    margin: 0 2px;
+}
+
+.xfce4-panel #clock-button,
+.xfce4-panel #clock-button label {
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 0 7px;
+}
+
+/* Keep Show Desktop button flush at the bottom-right corner */
+.xfce4-panel #showdesktop-button {
+    margin: 0;
+    padding: 0 8px;
+    border-radius: 0;
+}

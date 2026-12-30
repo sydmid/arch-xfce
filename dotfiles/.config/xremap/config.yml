@@ -1,0 +1,153 @@
+virtual_modifiers:
+  - CapsLock
+modmap:
+  - name: CapsLock tap=Esc, hold=CapsLock layer
+    remap:
+      CapsLock:
+        held: CapsLock
+        alone: Esc
+  - name: Super tap=WhiskerMenu (ScrollLock), hold=Super
+    remap:
+      Super_L:
+        held: Super_L
+        alone: ScrollLock
+        alone_timeout_millis: 500
+      Super_R:
+        held: Super_R
+        alone: ScrollLock
+        alone_timeout_millis: 500
+keymap:
+  # General hotkeys
+  - name: CapsLock Vim navigation & toggle
+    remap:
+      CapsLock-h: Left
+      CapsLock-j: Down
+      CapsLock-k: Up
+      CapsLock-l: Right
+      CapsLock-a: CapsLock
+  - name: Global shortcuts
+    exact_match: true
+    remap:
+      Ctrl-Shift-x: { launch: ["/home/omid/.local/bin/ahk-helper", "paste"] }
+      Alt-Esc: []
+      Alt-q: { launch: ["/home/omid/.local/bin/ahk-helper", "close"] }
+  # App launch / activate & window management
+  - name: App launchers and window control
+    exact_match: true
+    remap:
+      Super-w:       { launch: ["/home/omid/.local/bin/ahk-helper", "firefox"] }
+      Super-c:       { launch: ["/home/omid/.local/bin/ahk-helper", "code"] }
+      Super-z:       { launch: ["/home/omid/.local/bin/ahk-helper", "antigravity"] }
+      Super-t:       { launch: ["/home/omid/.local/bin/ahk-helper", "terminal"] }
+      Super-n:       { launch: ["/home/omid/.local/bin/ahk-helper", "notepad"] }
+      Super-Enter:   { launch: ["/home/omid/.local/bin/ahk-helper", "term-new"] }
+      Super-Shift-d: { launch: ["/home/omid/.local/bin/ahk-helper", "datagrip"] }
+      Super-b:       { launch: ["/home/omid/.local/bin/ahk-helper", "pdf"] }
+      Super-Shift-w: { launch: ["/home/omid/.local/bin/ahk-helper", "chrome"] }
+      Super-p:       { launch: ["/home/omid/.local/bin/ahk-helper", "postman"] }
+      Super-u:       { launch: ["/home/omid/.local/bin/ahk-helper", "unity"] }
+      Super-m:       { launch: ["/home/omid/.local/bin/ahk-helper", "abricotine"] }
+      Super-e:       { launch: ["/home/omid/.local/bin/ahk-helper", "explorer"] }
+      Super-Grave:   { launch: ["/home/omid/.local/bin/ahk-helper", "next-same"] }
+      Super-f:       { launch: ["/home/omid/.local/bin/ahk-helper", "toggle-max"] }
+  # Firefox (scroll & tabs)
+  - name: Firefox navigation
+    exact_match: true
+    application:
+      only:
+        - /(?i)firefox/
+    remap:
+      Alt-LeftBrace:  Ctrl-Shift-Tab
+      Alt-RightBrace: Ctrl-Tab
+      Alt-w:          Ctrl-w
+      Alt-t:          Ctrl-t
+      Alt-n:          Ctrl-n
+      Alt-l:          Ctrl-l
+      Alt-r:          Ctrl-r
+      Alt-Shift-t:    Ctrl-Shift-t
+      Alt-h:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "left"] }
+      Alt-j:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "down"] }
+      Alt-k:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "up"] }
+      Alt-Semicolon:  { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "right"] }
+      # Skipped per user preference (autohotkey.ahk line 164):
+      # Alt-s:        Ctrl-Alt-z
+  # Thunar, Edge & Chrome (includes Alt+R; Thunar Alt+e/Alt+p skipped since Ctrl+p is Print)
+  - name: Thunar / Edge / Chrome navigation
+    exact_match: true
+    application:
+      only:
+        - /(?i)thunar/
+        - /(?i)microsoft-edge/
+        - /(?i)google-chrome/
+    remap:
+      Alt-LeftBrace:  Ctrl-Shift-Tab
+      Alt-RightBrace: Ctrl-Tab
+      Alt-w:          Ctrl-w
+      Alt-t:          Ctrl-t
+      Alt-n:          Ctrl-n
+      Alt-l:          Ctrl-l
+      Alt-r:          Ctrl-r
+      Alt-Shift-t:    Ctrl-Shift-t
+      Alt-h:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "left"] }
+      Alt-j:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "down"] }
+      Alt-k:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "up"] }
+      Alt-Semicolon:  { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "right"] }
+  # Chrome-only tab move
+  - name: Chrome tab move
+    exact_match: true
+    application:
+      only: [/(?i)google-chrome/]
+    remap:
+      Alt-Shift-LeftBrace:  Ctrl-Shift-PageUp
+      Alt-Shift-RightBrace: Ctrl-Shift-PageDown
+  # Obsidian
+  - name: Obsidian navigation
+    exact_match: true
+    application:
+      only: [/(?i)obsidian/]
+    remap:
+      Alt-LeftBrace:  Ctrl-Shift-Tab
+      Alt-RightBrace: Ctrl-Tab
+      Alt-w:          Ctrl-w
+      Alt-p:          Ctrl-p
+      Alt-Shift-p:    Ctrl-Shift-p
+      Alt-t:          Ctrl-t
+      Alt-n:          Ctrl-n
+      Alt-s:          Ctrl-s
+      Alt-l:          Ctrl-l
+      Alt-r:          Ctrl-r
+      Alt-Shift-t:    Ctrl-Shift-t
+      Alt-h:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "left"] }
+      Alt-j:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "down"] }
+      Alt-k:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "up"] }
+      Alt-Semicolon:  { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "right"] }
+  # DataGrip, PDF viewer, Postman, Abricotine (no Alt+R)
+  - name: DataGrip / PDF / Postman / Abricotine navigation
+    exact_match: true
+    application:
+      only:
+        - /(?i)jetbrains-datagrip/
+        - /(?i)evince|okular|atril|acrobat/
+        - /(?i)postman/
+        - /(?i)abricotine/
+    remap:
+      Alt-LeftBrace:  Ctrl-Shift-Tab
+      Alt-RightBrace: Ctrl-Tab
+      Alt-w:          Ctrl-w
+      Alt-t:          Ctrl-t
+      Alt-n:          Ctrl-n
+      Alt-l:          Ctrl-l
+      Alt-Shift-t:    Ctrl-Shift-t
+      Alt-h:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "left"] }
+      Alt-j:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "down"] }
+      Alt-k:          { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "up"] }
+      Alt-Semicolon:  { launch: ["/home/omid/.local/bin/ahk-helper", "scroll", "right"] }
+  # VS Code
+  - name: VS Code
+    exact_match: true
+    application:
+      only: [/(?i)code/]
+    remap:
+      Alt-Shift-f: Ctrl-Shift-f
+      Alt-Shift-b: Ctrl-Shift-b
+      Alt-f:       Ctrl-f

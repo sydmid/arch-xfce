@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# =========================
+# Configuration (edit paths/commands if needed)
+# =========================
+PRE_WRITTEN_TEXT="Could you please provide a revised version of my original question to enhance its native English fluency?"
+
+FIREFOX_CMD=(firefox)
+CODE_CMD=(code)
+TERM_CMD=(xfce4-terminal)
+TERM_CLASS="xfce4-terminal"
+DATAGRIP_CMD=(datagrip)
+PDF_CMD=(evince)                  # or okular / atril
+PDF_CLASS="evince|okular|atril|acrobat"
+CHROME_CMD=(google-chrome-stable)
+POSTMAN_CMD=(postman)
+ABRICOTINE_CMD=(abricotine)
+NOTEPAD_CMD=(mousepad)
+NOTEPAD_CLASS="mousepad"
+OBSIDIAN_CMD=(obsidian)
+OBSIDIAN_CLASS="obsidian"
+ANTIGRAVITY_CMD=(antigravity)
+ANTIGRAVITY_CLASS="antigravity"
+UNITY_CMD=(unityhub)
+UNITY_CLASS="unityhub|unity"
+FM_CMD=(thunar)
+FM_CLASS="thunar"
+
+launch_detached() {
+    local bin="$1"
+    if ! command -v "$bin" >/dev/null 2>&1; then
+        notify-send -u normal "ahk-helper" "Application not found: $bin" </dev/null >/dev/null 2>&1 || true
+        return 0
+    fi
+    nohup "$@" </dev/null >/dev/null 2>&1 &
+}
+
+activate_or_run() {
+    local class_re="$1"; shift
+    local wid
+    wid=$(wmctrl -lx | awk -v re="$class_re" 'BEGIN{IGNORECASE=1} $3 ~ re {print $1; exit}')
+    if [[ -n "$wid" ]]; then
+        wmctrl -i -a "$wid"
+    else
+        launch_detached "$@"
+    fi
+}
+
+smart_file_manager() {
+    local active_hex active_class existing
+    active_hex=$(printf '0x%08x' "$(xdotool getactivewindow 2>/dev/null || echo 0)")
+    active_class=$(wmctrl -lx | awk -v id="$active_hex" 'tolower($1)==tolower(id){print $3}')
+    existing=$(wmctrl -lx | awk -v re="$FM_CLASS" 'BEGIN{IGNORECASE=1} $3 ~ re {print $1; exit}')
+    if [[ "${active_class,,}" =~ $FM_CLASS ]]; then
+        launch_detached "${FM_CMD[@]}"
+    elif [[ -n "$existing" ]]; then
+        wmctrl -i -a "$existing"
+    else
+        launch_detached "${FM_CMD[@]}"
+    fi
+}
+
+next_same_app() {
+    local active_hex active_class target
+    active_hex=$(printf '0x%08x' "$(xdotool getactivewindow 2>/dev/null || echo 0)")
+    active_class=$(wmctrl -lx | awk -v id="$active_hex" 'tolower($1)==tolower(id){print $3}')
+    [[ -z "$active_class" ]] && return
+    target=$(wmctrl -lx | awk -v id="$active_hex" -v cls="$active_class" '
+        $3 == cls && tolower($1) != tolower(id) {print $1; exit}
+    ')
+    [[ -n "$target" ]] && wmctrl -i -a "$target"
+}
+
+paste_prewritten() {
+    local saved
+    saved=$(xclip -o -selection clipboard </dev/null 2>/dev/null || true)
+    printf '%s' "$PRE_WRITTEN_TEXT" | xclip -selection clipboard >/dev/null 2>&1
+    sleep 0.05
+    xdotool key --clearmodifiers ctrl+v
+    sleep 0.05
+    printf '%s' "$saved" | xclip -selection clipboard >/dev/null 2>&1
+}
+
+scroll_dir() {
+    case "$1" in
+        up)    xdotool click --clearmodifiers 4 ;;
+        down)  xdotool click --clearmodifiers 5 ;;
+        left)  xdotool click --clearmodifiers 6 ;;
+        right) xdotool click --clearmodifiers 7 ;;
+    esac
+}
+
+case "${1:-}" in
+    paste)      paste_prewritten ;;
+    close)      wmctrl -c :ACTIVE: ;;
+    next-same)  next_same_app ;;
+    toggle-max) wmctrl -r :ACTIVE: -b toggle,maximized_vert,maximized_horz ;;
+    scroll)     scroll_dir "${2:-down}" ;;
+    firefox)    activate_or_run "firefox" "${FIREFOX_CMD[@]}" ;;
+    code)       activate_or_run "code" "${CODE_CMD[@]}" ;;
+    terminal)   activate_or_run "$TERM_CLASS" "${TERM_CMD[@]}" ;;
+    term-new)   launch_detached "${TERM_CMD[@]}" ;;
+    datagrip)   activate_or_run "jetbrains-datagrip" "${DATAGRIP_CMD[@]}" ;;
+    pdf)        activate_or_run "$PDF_CLASS" "${PDF_CMD[@]}" ;;
+    chrome)     activate_or_run "google-chrome" "${CHROME_CMD[@]}" ;;
+    postman)    activate_or_run "postman" "${POSTMAN_CMD[@]}" ;;
+    abricotine) activate_or_run "abricotine" "${ABRICOTINE_CMD[@]}" ;;
+    notepad)    activate_or_run "$NOTEPAD_CLASS" "${NOTEPAD_CMD[@]}" ;;
+    obsidian)   activate_or_run "$OBSIDIAN_CLASS" "${OBSIDIAN_CMD[@]}" ;;
+    antigravity) activate_or_run "$ANTIGRAVITY_CLASS" "${ANTIGRAVITY_CMD[@]}" ;;
+    unity)      activate_or_run "$UNITY_CLASS" "${UNITY_CMD[@]}" ;;
+    explorer)   smart_file_manager ;;
+esac

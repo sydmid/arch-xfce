@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=xremap
+Exec=/usr/bin/xremap --watch /home/omid/.config/xremap/config.yml
+X-GNOME-Autostart-enabled=true
+NoDisplay=false
