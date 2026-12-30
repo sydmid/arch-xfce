@@ -1,4 +1,29 @@
+# Backups, editor swaps, and temp files
 *.bak
+*.orig
+*.swp
+*.swo
+*.tmp
 *.log
-.DS_Store
+*~
 backups/
+.arch-xfce-backups/
+
+# OS & tool metadata
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Arch package build artifacts & archives
+*.pkg.tar.zst
+*.pkg.tar.xz
+*.src.tar.gz
+pkg/
+src/
+
+# Local secrets
+.env
+.env.*
+*.pem
+*.key

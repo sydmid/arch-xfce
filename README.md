@@ -93,5 +93,5 @@ arch-xfce/
 ├── dotfiles/                                # Mirrors $HOME (auto-linked/rendered by 10-dotfiles.sh)
 ├── modules/                                 # Ordered, idempotent setup modules (10..40)
 ├── system/                                  # /etc files & templates (uinput, udev, desktemp.conf.tmpl, tlp.d/01-battery-health.conf)
-└── .agents/skills/arch-xfce-setup/SKILL.md  # AI coding agent skill for deploying & extending this repo
+└── .agents/skills/                          # Local AI agent skills (arch-xfce-setup, repo-finalize)
 ```
