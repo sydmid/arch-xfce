@@ -75,5 +75,6 @@ ls -A "$HOME/Desktop/tmp"
   2. Add `<APP>_CMD`, `<APP>_CLASS`, and `case` entry in `dotfiles/.local/bin/ahk-helper`.
   3. Add the binding in `dotfiles/.config/xremap/config.yml` using valid evdev key names (`LeftBrace`, `RightBrace`, `Semicolon`, `Super-`, `Alt-`, `Ctrl-`) and full absolute path to `ahk-helper` (no `~`).
   4. Validate with `bash -n dotfiles/.local/bin/ahk-helper`.
-- **Add a new module:** Create `modules/50-<topic>.sh` (executable, `set -euo pipefail`, idempotent, honors `DRY_RUN=1`), validate with `bash -n`, and test via `./install.sh --dry-run --only <topic>`.
+- **Add a new module:** Create `modules/50-<name>.sh` (executable, `set -euo pipefail`, idempotent, honors `DRY_RUN=1`), validate with `bash -n`, and test via `./install.sh --dry-run --only <name>`.
+- **Optional systray arrow flip patch:** `system/patches/xfce4-panel-flip-systray-arrow.patch` flips `GTK_ARROW_LEFT` ↔ `GTK_ARROW_RIGHT` in `xfce4-panel` (`plugins/systray/sn-plugin.c`). Only apply if requested by the user (requires `makepkg -sri` + `sudo`, documented in `docs/DEPLOYMENT.md`).
 - **Commit hygiene:** Never commit secrets, tokens, or `*.bak` files.

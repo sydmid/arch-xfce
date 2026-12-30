@@ -122,7 +122,26 @@ Missing apps do not crash `ahk-helper` — they trigger a desktop notification v
 
 ---
 
-## 6. Rollback & Uninstall
+## 6. Optional Tweaks
+
+### Flip the Status Tray expand/collapse arrow (`<` when collapsed, `>` when expanded)
+By default, `xfce4-panel`'s `libsystray.so` hardcodes `GTK_ARROW_RIGHT` (`>`) when collapsed and `GTK_ARROW_LEFT` (`<`) when expanded. A 2-line patch is included at [xfce4-panel-flip-systray-arrow.patch](../system/patches/xfce4-panel-flip-systray-arrow.patch) to reverse it.
+
+*(Requires `sudo`; you will need to re-run this if a system update upgrades `xfce4-panel`.)*
+
+```bash
+git clone --depth=1 https://gitlab.archlinux.org/archlinux/packaging/packages/xfce4-panel.git /tmp/xfce4-panel-build
+cp /home/omid/Desktop/arch-xfce/system/patches/xfce4-panel-flip-systray-arrow.patch /tmp/xfce4-panel-build/flip-systray-arrow.patch
+cd /tmp/xfce4-panel-build
+# Add "flip-systray-arrow.patch" to source=() and 'SKIP' to sha256sums=(),
+# and add `patch -Np1 -i "$srcdir/flip-systray-arrow.patch"` at the start of prepare() in PKGBUILD
+makepkg -sri
+xfce4-panel -r
+```
+
+---
+
+## 7. Rollback & Uninstall
 
 1. **Restore backed-up dotfiles:**
    ```bash

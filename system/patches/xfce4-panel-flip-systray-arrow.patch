@@ -1,0 +1,22 @@
+diff --git a/plugins/systray/sn-plugin.c b/plugins/systray/sn-plugin.c
+index 58cdc4af0..ee48ee0a3 100644
+--- a/plugins/systray/sn-plugin.c
++++ b/plugins/systray/sn-plugin.c
+@@ -309,7 +309,7 @@ sn_plugin_button_toggled (GtkWidget *button,
+ 
+   orientation = xfce_panel_plugin_get_orientation (XFCE_PANEL_PLUGIN (plugin));
+   if (orientation == GTK_ORIENTATION_HORIZONTAL)
+-    arrow_type = show_hidden ? GTK_ARROW_LEFT : GTK_ARROW_RIGHT;
++    arrow_type = show_hidden ? GTK_ARROW_RIGHT : GTK_ARROW_LEFT;
+   else
+     arrow_type = show_hidden ? GTK_ARROW_UP : GTK_ARROW_DOWN;
+ 
+@@ -391,7 +391,7 @@ sn_plugin_construct (XfcePanelPlugin *panel_plugin)
+ #endif
+ 
+   /* Systray arrow button */
+-  plugin->button = xfce_arrow_button_new (GTK_ARROW_RIGHT);
++  plugin->button = xfce_arrow_button_new (GTK_ARROW_LEFT);
+   gtk_box_pack_start (GTK_BOX (plugin->box), plugin->button, FALSE, FALSE, 0);
+   g_signal_connect (G_OBJECT (plugin->button), "toggled",
+                     G_CALLBACK (sn_plugin_button_toggled), plugin);
