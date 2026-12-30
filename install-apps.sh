@@ -6,6 +6,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DRY_RUN=0
 NO_AUR=0
 LIST_ONLY=0
+UPGRADE=0
 SELECTED=()
 
 usage() {
@@ -22,6 +23,7 @@ Groups:
   --all         Install core + desktop + dev (excludes --optional unless also passed)
 
 Options:
+  --upgrade     Run a full system upgrade (pacman -Syu) before installing missing packages
   --dry-run     Print exact pacman/AUR commands without installing anything
   --no-aur      Skip AUR packages
   --list        Show all groups and their packages, then exit
@@ -30,6 +32,7 @@ Options:
 Examples:
   ./install-apps.sh --core
   ./install-apps.sh --all --dry-run
+  ./install-apps.sh --all --upgrade
   ./install-apps.sh --core --desktop --dev
 EOF
 }
@@ -76,6 +79,7 @@ while [[ $# -gt 0 ]]; do
         --dev)      SELECTED+=(dev) ;;
         --optional) SELECTED+=(optional) ;;
         --all)      SELECTED+=(core desktop dev) ;;
+        --upgrade)  UPGRADE=1 ;;
         --dry-run)  DRY_RUN=1 ;;
         --no-aur)   NO_AUR=1 ;;
         --list)     LIST_ONLY=1 ;;
@@ -143,33 +147,68 @@ echo "=== arch-xfce app installer ==="
 echo "Groups: ${UNIQUE_GROUPS[*]}"
 [[ "$DRY_RUN" -eq 1 ]] && echo "Mode: DRY RUN (no packages will be installed)"
 
-if [[ "${#PACMAN_PKGS[@]}" -gt 0 ]]; then
+# Filter out packages already installed locally so we never trigger accidental partial upgrades
+MISSING_PACMAN=()
+for pkg in "${PACMAN_PKGS[@]:-}"; do
+    [[ -z "$pkg" ]] && continue
+    if ! pacman -Qq "$pkg" >/dev/null 2>&1; then
+        MISSING_PACMAN+=("$pkg")
+    fi
+done
+
+MISSING_AUR=()
+for pkg in "${AUR_PKGS[@]:-}"; do
+    [[ -z "$pkg" ]] && continue
+    if ! pacman -Qq "$pkg" >/dev/null 2>&1; then
+        MISSING_AUR+=("$pkg")
+    fi
+done
+
+if [[ "$UPGRADE" -eq 1 ]]; then
     echo ""
-    echo ">>> Official packages (${#PACMAN_PKGS[@]}): ${PACMAN_PKGS[*]}"
+    echo ">>> Full system upgrade (pacman -Syu)"
     if [[ "$DRY_RUN" -eq 1 ]]; then
-        echo "  [dry-run] sudo pacman -S --needed ${PACMAN_PKGS[*]}"
+        echo "  [dry-run] sudo pacman -Syu"
     else
-        sudo pacman -S --needed "${PACMAN_PKGS[@]}"
+        sudo pacman -Syu
     fi
 fi
 
-if [[ "$NO_AUR" -eq 0 && "${#AUR_PKGS[@]}" -gt 0 ]]; then
+if [[ "${#MISSING_PACMAN[@]}" -gt 0 ]]; then
     echo ""
-    echo ">>> AUR packages (${#AUR_PKGS[@]}): ${AUR_PKGS[*]}"
-    AUR_HELPER=""
-    if command -v yay >/dev/null 2>&1; then
-        AUR_HELPER="yay"
-    elif command -v paru >/dev/null 2>&1; then
-        AUR_HELPER="paru"
-    fi
-
-    if [[ -z "$AUR_HELPER" ]]; then
-        echo "Warning: Neither 'yay' nor 'paru' is installed. Install AUR packages manually:" >&2
-        echo "  yay -S --needed ${AUR_PKGS[*]}" >&2
-    elif [[ "$DRY_RUN" -eq 1 ]]; then
-        echo "  [dry-run] $AUR_HELPER -S --needed ${AUR_PKGS[*]}"
+    echo ">>> Missing official packages (${#MISSING_PACMAN[@]}/${#PACMAN_PKGS[@]}): ${MISSING_PACMAN[*]}"
+    if [[ "$DRY_RUN" -eq 1 ]]; then
+        echo "  [dry-run] sudo pacman -S --needed ${MISSING_PACMAN[*]}"
     else
-        "$AUR_HELPER" -S --needed "${AUR_PKGS[@]}"
+        sudo pacman -S --needed "${MISSING_PACMAN[@]}"
+    fi
+else
+    echo ""
+    echo ">>> All ${#PACMAN_PKGS[@]} official packages are already installed."
+fi
+
+if [[ "$NO_AUR" -eq 0 ]]; then
+    if [[ "${#MISSING_AUR[@]}" -gt 0 ]]; then
+        echo ""
+        echo ">>> Missing AUR packages (${#MISSING_AUR[@]}/${#AUR_PKGS[@]}): ${MISSING_AUR[*]}"
+        AUR_HELPER=""
+        if command -v yay >/dev/null 2>&1; then
+            AUR_HELPER="yay"
+        elif command -v paru >/dev/null 2>&1; then
+            AUR_HELPER="paru"
+        fi
+
+        if [[ -z "$AUR_HELPER" ]]; then
+            echo "Warning: Neither 'yay' nor 'paru' is installed. Install AUR packages manually:" >&2
+            echo "  yay -S --needed ${MISSING_AUR[*]}" >&2
+        elif [[ "$DRY_RUN" -eq 1 ]]; then
+            echo "  [dry-run] $AUR_HELPER -S --needed ${MISSING_AUR[*]}"
+        else
+            "$AUR_HELPER" -S --needed "${MISSING_AUR[@]}"
+        fi
+    else
+        echo ""
+        echo ">>> All ${#AUR_PKGS[@]} AUR packages are already installed."
     fi
 fi
 
